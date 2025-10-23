@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>FastAPI + HTML</title>
+</head>
+<body>
+  <h1>Python Function Demo (FastAPI)</h1>
+  <button onclick="callPython()">Add Numbers</button>
+  <p id="result"></p>
+
+  <script>
+    async function callPython() {
+      let response = await fetch("/add?x=5&y=7"); // relative path, no CORS needed
+      let data = await response.json();
+      document.getElementById("result").innerText = "Result: " + data.result;
+    }
+  </script>
+</body>
+</html>

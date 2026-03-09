@@ -1,0 +1,31 @@
+# TLS keys / certs — never commit
+tlskey
+*.pem
+*.key
+*.crt
+*.p12
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+.venv/
+*.egg-info/
+
+# Large datasets
+dataset/
+
+# Environment / secrets
+.env
+.env.local
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log

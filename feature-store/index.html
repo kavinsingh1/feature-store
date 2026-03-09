@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Recommendations Demo</title>
+</head>
+<body>
+  <h1>Welcome to the My Shopping Page</h1>
+
+  <!-- Login box -->
+  <label for="userid">Enter User ID:</label>
+  <input type="text" id="userid" placeholder="user1">
+  <button onclick="getRecommendations()">Show Recommendations</button>
+
+  <h2>Recommended Items:</h2>
+  <ul id="reco-list"></ul>
+
+  <script>
+    // Display recommendations for default user on load
+    async function showDefault() {
+      const defaultUser = "user1";
+      const response = await fetch('/recommendations?user_id='+defaultUser);
+
+      const data = await response.json();
+
+      renderRecs(data);
+    }
+
+    function renderRecs(data) {
+      alert("inside renderRec");
+      const list = document.getElementById("reco-list");
+      alert(list);
+      list.innerHTML = ""; // clear previous
+
+      if(data.recs) {
+        data.recs.forEach(r => {
+          const li = document.createElement("li");
+          li.innerText = `${r.item_id} (score: ${r.score.toFixed(2)})`;
+          list.appendChild(li);
+        });
+      } else {
+        list.innerHTML = "<li>No recommendations found.</li>";
+      }
+    }
+
+    async function getRecommendations() {
+      const userId = document.getElementById("userid").value;
+      if(!userId) return alert("Enter a user ID!");
+      alert(userId);
+      const response = await fetch('/recommendations?user_id='+userId);
+      alert(response.json());
+      const data = await response.json();
+      alert(data);
+      renderRecs(data);
+    }
+
+    // Load default user on page load
+    showDefault();
+  </script>
+</body>
+</html>
